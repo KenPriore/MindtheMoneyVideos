@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mind the Money — Teaser v1</title>
+<style>
+  :root {
+    --red:    #FF0000;
+    --blue:   #0057B8;
+    --yellow: #FFCC00;
+    --black:  #000000;
+    --white:  #FFFFFF;
+    --helv:   "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body, #root { margin: 0; padding: 0; height: 100%; width: 100%; background: #000; }
+  body {
+    font-family: var(--helv);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    color: var(--white);
+  }
+
+  /* ── Stage ─────────────────────────────────────────────── */
+  .stage-root {
+    position: fixed; inset: 0;
+    background: #000;
+    overflow: hidden;
+  }
+  .stage-canvas {
+    position: absolute; inset: 0;
+  }
+  .scene {
+    position: absolute; inset: 0;
+    transition: none;
+  }
+  .scene-inner {
+    position: absolute; inset: 0;
+    overflow: hidden;
+  }
+  .frame {
+    position: absolute; inset: 0;
+    padding: clamp(32px, 4vw, 64px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* ── Type primitives ───────────────────────────────────── */
+  .kicker {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+  }
+  .kicker-sub {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+  .subline {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  .caption-body {
+    margin: 0;
+    font-weight: 300;
+    font-size: clamp(20px, 1.6vw, 28px);
+    letter-spacing: -0.01em;
+    max-width: 28ch;
+    text-wrap: pretty;
+  }
+  .company {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* ── Scene 01 — Title ─────────────────────────────────── */
+  .title-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4em;
+    align-items: flex-start;
+  }
+  .hero-display {
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.88;
+    font-size: clamp(80px, 12vw, 200px);
+  }
+  .display-line {
+    display: block;
+    overflow: hidden;
+  }
+
+  /* ── Scene 02/03/04 — Center stack ─────────────────────── */
+  .centered-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4em;
+  }
+  .hero-num {
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.88;
+    font-size: clamp(120px, 18vw, 320px);
+  }
+
+  /* Scene 03 specifics */
+  .company-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7em;
+    margin-top: 1.2em;
+  }
+  .company-row .dot {
+    font-weight: 700;
+    font-size: 20px;
+    opacity: 0.5;
+  }
+
+  /* Scene 04 specifics — bigger hero allowed */
+  /* nothing extra, hero-num clamp handles it */
+
+  /* ── Scene 05 — CTA ─────────────────────────────────────── */
+  .cta-statement {
+    margin-top: 0.4em;
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-size: clamp(48px, 5.5vw, 96px);
+    max-width: 80%;
+    color: #FFFFFF;
+  }
+  .cta-statement > div { overflow: hidden; }
+  .cta-band {
+    background: #000000;
+    color: #FFFFFF;
+    padding: clamp(20px, 2.2vw, 36px) clamp(32px, 4vw, 64px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .cta-url {
+    font-weight: 900;
+    font-size: clamp(20px, 2.2vw, 40px);
+    letter-spacing: -0.02em;
+    display: inline-flex;
+    align-items: center;
+  }
+  .cta-byline {
+    font-weight: 700;
+    font-size: clamp(12px, 1vw, 18px);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  .cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 0.95em;
+    background: #FFFFFF;
+    margin-left: 0.12em;
+    transform: translateY(0.08em);
+    animation: blink 0.9s steps(2) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ── Corner marks (Swiss touch) ─────────────────────────── */
+  .corner-mark {
+    position: absolute;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  .corner-mark.tl { top: clamp(20px, 2.2vw, 32px); left: clamp(32px, 4vw, 64px); }
+  .corner-mark.br { bottom: clamp(20px, 2.2vw, 32px); right: clamp(32px, 4vw, 64px); }
+
+  /* ── Playback bar ───────────────────────────────────────── */
+  .playback-bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.82);
+    color: #FFFFFF;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    font-family: var(--helv);
+    z-index: 999;
+    user-select: none;
+  }
+  .pb-row {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    padding: 10px clamp(20px, 2vw, 32px);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  .pb-time { font-variant-numeric: tabular-nums; opacity: 0.7; }
+  .pb-state { opacity: 0.7; }
+  .pb-hint { margin-left: auto; opacity: 0.45; }
+  .pb-track {
+    height: 2px;
+    background: rgba(255,255,255,0.15);
+    width: 100%;
+  }
+  .pb-fill {
+    height: 100%;
+    background: #FF0000;
+    transition: none;
+  }
+
+  /* ── Force hard corners site-wide ───────────────────────── */
+  * { border-radius: 0 !important; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- React 18 + Babel standalone via CDN -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="animations.jsx"></script>
+<script type="text/babel" src="scenes.jsx"></script>
+</body>
+</html>

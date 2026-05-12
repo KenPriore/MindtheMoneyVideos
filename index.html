@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mind the Money — Teasers</title>
+<style>
+  :root {
+    --red:    #FF0000;
+    --blue:   #0057B8;
+    --yellow: #FFCC00;
+    --black:  #000000;
+    --white:  #FFFFFF;
+    --helv:   "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; border-radius: 0 !important; }
+  html, body { margin: 0; padding: 0; background: #FFFFFF; color: #000000; font-family: var(--helv); }
+  body { min-height: 100vh; }
+
+  header {
+    background: #000000;
+    color: #FFFFFF;
+    padding: 28px clamp(24px, 4vw, 64px);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  header .mark {
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    font-size: clamp(28px, 3vw, 44px);
+  }
+  header .meta {
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .stripe {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: 8px;
+  }
+  .stripe > div:nth-child(1) { background: var(--red); }
+  .stripe > div:nth-child(2) { background: var(--blue); }
+  .stripe > div:nth-child(3) { background: var(--yellow); }
+  .stripe > div:nth-child(4) { background: var(--black); }
+  .stripe > div:nth-child(5) { background: var(--white); border-top: 1px solid #000; }
+
+  main {
+    padding: clamp(32px, 5vw, 80px) clamp(24px, 4vw, 64px);
+    max-width: 1400px;
+  }
+  h1.title {
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+    font-size: clamp(56px, 8vw, 128px);
+    margin: 0 0 0.4em 0;
+    max-width: 14ch;
+  }
+  .lede {
+    font-weight: 300;
+    font-size: clamp(18px, 1.6vw, 24px);
+    max-width: 60ch;
+    line-height: 1.4;
+    margin: 0 0 56px 0;
+    color: #000;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: #000;
+    color: #FFFFFF;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #000;
+    transition: transform 120ms ease-out;
+  }
+  .card:hover { transform: translateY(-2px); }
+  .card .thumb {
+    aspect-ratio: 16 / 9;
+    background: #000;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .card .thumb-bg {
+    position: absolute; inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  }
+  .card .thumb-bg > div:nth-child(1) { background: #000; }
+  .card .thumb-bg > div:nth-child(2) { background: #0057B8; }
+  .card .thumb-bg > div:nth-child(3) { background: #FFFFFF; }
+  .card .thumb-bg > div:nth-child(4) { background: #000; }
+  .card .thumb-bg > div:nth-child(5) { background: #FF0000; }
+  .card .thumb-num {
+    position: relative;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    font-size: clamp(48px, 6vw, 88px);
+    color: #FFFFFF;
+    mix-blend-mode: difference;
+    line-height: 1;
+  }
+  .card .label {
+    padding: 16px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card .label .id {
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: var(--red);
+  }
+  .card .label .name {
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    font-size: 24px;
+  }
+  .card .label .blurb {
+    font-weight: 300;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.45;
+  }
+
+  footer {
+    margin-top: 80px;
+    padding: 28px clamp(24px, 4vw, 64px);
+    border-top: 1px solid #000;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  footer a { color: #000; text-decoration: none; border-bottom: 1px solid #000; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="mark">MIND THE MONEY · TEASERS</div>
+  <div class="meta">KEN PRIORE · 2026</div>
+</header>
+<div class="stripe"><div></div><div></div><div></div><div></div><div></div></div>
+
+<main>
+  <h1 class="title">Twenty-five<br/>seconds.</h1>
+  <p class="lede">Short, Swiss-poster cuts of the data on legal tech funding for LinkedIn. One file each — React via CDN, no build step, designed to be screen-recorded and dropped into a feed.</p>
+
+  <section class="grid">
+    <a class="card" href="teaser-v1/index.html">
+      <div class="thumb">
+        <div class="thumb-bg"><div></div><div></div><div></div><div></div><div></div></div>
+        <div class="thumb-num">V1</div>
+      </div>
+      <div class="label">
+        <span class="id">TEASER · 25 SEC</span>
+        <span class="name">The split.</span>
+        <span class="blurb">$2.34B · 103 deals · three companies took 63% · 979 stalled.</span>
+      </div>
+    </a>
+  </section>
+</main>
+
+<footer>
+  <div>MIND THE MONEY · KENPRIORE.AI</div>
+  <div><a href="https://mindthemoney.kenpriore.ai" target="_blank" rel="noopener">MINDTHEMONEY.KENPRIORE.AI</a></div>
+</footer>
+
+</body>
+</html>
